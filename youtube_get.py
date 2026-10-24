@@ -5,7 +5,7 @@ import requests
 from google.genai import types
 from pydantic import BaseModel
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.8-flash"
 
 # small list, just enough to keep filler words from winning
 STOPWORDS = {
@@ -52,7 +52,7 @@ def analyze(client, link):
             response_schema=VideoReport,
             # speed: low video resolution, no extra "thinking" time
             media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
-            thinking_config=types.ThinkingConfig(thinking_budget=0),
+           # thinking_config=types.ThinkingConfig(thinking_budget=0),
         ),
     )
     return response.parsed
