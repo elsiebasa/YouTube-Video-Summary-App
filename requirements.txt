@@ -1,7 +1,4 @@
-youtube-transcript-api
-sentencepiece
-nltk
-numpy
+streamlit
+google-genai
+requests
 scikit-learn
-transformers
-torchpytube
