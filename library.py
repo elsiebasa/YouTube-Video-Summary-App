@@ -49,4 +49,24 @@ def group(videos):
 
     # only imported here so the rest of the app stays fast
     from sklearn.cluster import KMeans
-    from sklearn.metrics import
+    from sklearn.metrics import silhouette_score
+
+    X = np.array([v["vector"] for v in videos])
+
+    # try a few cluster counts and keep the one that separates best
+    best_score, best_labels = -1, None
+    for k in range(2, min(5, len(videos) - 1) + 1):
+        labels = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X)
+        score = silhouette_score(X, labels)
+        if score > best_score:
+            best_score, best_labels = score, labels
+
+    groups = {}
+    for cluster in sorted(set(best_labels)):
+        items = [v for v, lab in zip(videos, best_labels) if lab == cluster]
+        topics = Counter(t.lower() for v in items for t in v["topics"])
+        name = topics.most_common(1)[0][0].title() if topics else f"Group {cluster + 1}"
+        while name in groups:  # avoid two groups with the same name
+            name += " (2)"
+        groups[name] = items
+    return groups
