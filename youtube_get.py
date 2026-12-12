@@ -40,9 +40,12 @@ def analyze(client, link):
     response = client.models.generate_content(
         model=MODEL,
         contents=types.Content(parts=[
-            types.Part(file_data=types.FileData(file_uri=link)),
+            types.Part(
+                file_data=types.FileData(file_uri=link),
+                video_metadata=types.VideoMetadata(fps=0.5),
+            ),
             types.Part(text=(
-                "Summarize this video in 2-3 clear paragraphs. "
+                "Summarize this video concisely in 1-2 short paragraphs. "
                 "Also give 3-5 short topic tags, the overall tone, "
                 "and the difficulty level for a viewer."
             )),
@@ -50,9 +53,10 @@ def analyze(client, link):
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             response_schema=VideoReport,
-            # speed: low video resolution, no extra "thinking" time
             media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
-           # thinking_config=types.ThinkingConfig(thinking_budget=0),
+            thinking_config=types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel.LOW,
+            ),
         ),
     )
     return response.parsed
